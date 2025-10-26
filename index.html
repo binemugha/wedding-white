@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benjamin & Thelma - Our Wedding</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <span class="brand-names">B & T</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#our-story">Our Story</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#details">Details</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#rsvp">RSVP</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title" data-aos="fade-up">Benjamin & Thelma</h1>
+            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="200">We're Getting Married!</p>
+            <p class="hero-date" data-aos="fade-up" data-aos-delay="400">December 6, 2025</p>
+            <div class="countdown" id="countdown" data-aos="fade-up" data-aos-delay="600">
+                <div class="countdown-item">
+                    <span class="countdown-value" id="days">0</span>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="hours">00</span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="minutes">00</span>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="seconds">00</span>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Our Story & Journey Section -->
+    <section id="our-story" class="our-story-section">
+        <div class="container">
+            <div class="section-header text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Our Love Story & Journey</h2>
+                <div class="title-divider"></div>
+            </div>
+            
+            <!-- How We Met -->
+            <div class="row align-items-center justify-content-center mb-5" data-aos="fade-up">
+                <div class="col-md-10">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800&h=600&fit=crop" 
+                                 alt="Couple meeting" class="img-fluid rounded shadow story-image">
+                        </div>
+                        <div class="col-md-6">
+                            <div class="story-content">
+                                <h3 class="story-heading">How We Met</h3>
+                                <p class="story-text">
+                                    It was a beautiful autumn day in 2019 when our paths first crossed at a mutual friend's coffee shop. 
+                                    Benjamin noticed Thelma reading her favorite book and couldn't help but strike up a conversation. What started as a 
+                                    chat about literature turned into hours of talking about everything under the sun.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Our Journey Video -->
+            <div class="row justify-content-center mt-5" data-aos="zoom-in">
+                <div class="col-lg-10">
+                    <div class="text-center mb-4">
+                        <h3 class="story-heading">Watch Our Journey</h3>
+                        <p class="section-description">See our story unfold through pictures and moments</p>
+                    </div>
+                    <div class="video-container">
+                        <div class="ratio ratio-16x9">
+                            <iframe 
+                                src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                                title="Wedding video" 
+                                allowfullscreen
+                                class="rounded shadow">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <div class="section-header text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Our Moments</h2>
+                <div class="title-divider"></div>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=800&h=800&fit=crop" 
+                             alt="Gallery 1" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1524648226104-5f0dd9650d18?w=800&h=800&fit=crop" 
+                             alt="Gallery 2" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800&h=800&fit=crop" 
+                             alt="Gallery 3" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800&h=800&fit=crop" 
+                             alt="Gallery 4" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=800&h=800&fit=crop" 
+                             alt="Gallery 5" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&h=800&fit=crop" 
+                             alt="Gallery 6" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wedding Details Section -->
+    <section id="details" class="details-section bg-light">
+        <div class="container">
+            <div class="section-header text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Wedding Details</h2>
+                <div class="title-divider"></div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-4" data-aos="fade-up">
+                    <div class="detail-card">
+                        <div class="detail-icon">
+                            <i class="fas fa-church"></i>
+                        </div>
+                        <h3 class="detail-title">Ceremony</h3>
+                        <p class="detail-time">3:00 PM</p>
+                        <p class="detail-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            St. Mary's Cathedral<br>
+                            123 Chapel Street<br>
+                            New York, NY 10001
+                        </p>
+                        <a href="https://maps.google.com" target="_blank" class="btn btn-outline-primary mt-3">
+                            <i class="fas fa-directions"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="detail-card">
+                        <div class="detail-icon">
+                            <i class="fas fa-glass-cheers"></i>
+                        </div>
+                        <h3 class="detail-title">Reception</h3>
+                        <p class="detail-time">6:00 PM - 11:00 PM</p>
+                        <p class="detail-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            The Grand Ballroom<br>
+                            456 Celebration Avenue<br>
+                            New York, NY 10002
+                        </p>
+                        <a href="https://maps.google.com" target="_blank" class="btn btn-outline-primary mt-3">
+                            <i class="fas fa-directions"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="row mt-5">
+                <div class="col-md-4 mb-4" data-aos="fade-up">
+                    <div class="info-card text-center">
+                        <div class="info-icon">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <h4>Dress Code</h4>
+                        <p>Formal / Black Tie Optional</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="info-card text-center">
+                        <div class="info-icon">
+                            <i class="fas fa-hotel"></i>
+                        </div>
+                        <h4>Accommodations</h4>
+                        <p>Hotel blocks available at nearby hotels</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="info-card text-center">
+                        <div class="info-icon">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <h4>Registry</h4>
+                        <p>Your presence is the best present</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RSVP Section -->
+    <section id="rsvp" class="rsvp-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="section-header text-center mb-5" data-aos="fade-up">
+                        <h2 class="section-title">RSVP</h2>
+                        <div class="title-divider"></div>
+                        <p class="section-description">Please let us know if you can join us on our special day</p>
+                    </div>
+                    <form id="rsvpForm" class="rsvp-form" data-aos="fade-up">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <input type="text" class="form-control" placeholder="First Name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <input type="text" class="form-control" placeholder="Last Name" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" placeholder="Email Address" required>
+                        </div>
+                        <div class="mb-3">
+                            <select class="form-select" required>
+                                <option value="">Will you be attending?</option>
+                                <option value="yes">Joyfully Accepts</option>
+                                <option value="no">Regretfully Declines</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <input type="number" class="form-control" placeholder="Number of Guests" min="1" max="5" required>
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" rows="4" placeholder="Dietary Restrictions or Special Requests"></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-paper-plane"></i> Send RSVP
+                            </button>
+                        </div>
+                    </form>
+                    <div id="formSuccess" class="alert alert-success mt-4" style="display: none;">
+                        <i class="fas fa-check-circle"></i> Thank you for your RSVP! We can't wait to celebrate with you!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-4">
+        <div class="container text-center">
+            <p class="footer-text mb-2">
+                Can't wait to celebrate with you!
+            </p>
+            <p class="footer-names">Benjamin & Thelma</p>
+            <div class="social-links mt-3">
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p class="mt-3 text-muted small">
+                &copy; 2025 Benjamin & Thelma. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
+
