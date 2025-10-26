@@ -65,20 +65,76 @@ const weddingDate = new Date("2025-12-06T15:00:00").getTime();
 
 Change to your wedding date and time.
 
-#### 3. **Update Your Story**
+#### 3. **Setup EmailJS for RSVP Form**
 
-In `index.html`, find the "Our Love Story" section and update:
+Follow these steps to receive RSVP submissions via email:
 
-- How We Met text
-- The First Date text
-- The Proposal text
+1. **Create an EmailJS Account**
 
-#### 4. **Update Images**
+   - Go to [https://www.emailjs.com](https://www.emailjs.com)
+   - Sign up for a free account
+
+2. **Add Email Service**
+
+   - Go to Email Services
+   - Click "Add New Service"
+   - Choose your email provider (Gmail recommended)
+   - Follow the connection instructions
+   - Note your **Service ID**
+
+3. **Create Email Template**
+
+   - Go to Email Templates
+   - Click "Create New Template"
+   - Use this template:
+
+   ```
+   Subject: New Wedding RSVP from {{first_name}} {{last_name}}
+
+   New RSVP Received!
+
+   Name: {{first_name}} {{last_name}}
+   Email: {{email}}
+   Attendance: {{attendance}}
+   Number of Guests: {{guest_count}}
+   Special Requests: {{special_requests}}
+
+   Sent to: {{to_name}}
+   ```
+
+   - Save and note your **Template ID**
+
+4. **Get Your Public Key**
+
+   - Go to Account > General
+   - Copy your **Public Key**
+
+5. **Update script.js**
+   - Open `script.js`
+   - Replace `YOUR_PUBLIC_KEY` with your actual public key (line 11)
+   - Replace `YOUR_SERVICE_ID` with your service ID (line 214)
+   - Replace `YOUR_TEMPLATE_ID` with your template ID (line 214)
+
+**Example:**
+
+```javascript
+emailjs.init("user_abc123xyz456");
+emailjs.send("service_abc123", "template_xyz789", templateParams);
+```
+
+#### 4. **Update Your Story**
+
+In `index.html`, find the "Our Love Story & Journey" section and update:
+
+- How We Met text and image
+- Video URL for your journey
+
+#### 5. **Update Images**
 
 Replace the Unsplash placeholder images with your own:
 
 - **Hero Background**: `.hero-section` background image
-- **Story Images**: Three story section images
+- **Story Image**: One image in "How We Met" section
 - **Gallery Images**: Six gallery images
 - **RSVP Background**: Background image in RSVP section
 
@@ -88,7 +144,7 @@ Example:
 <img src="your-image-path.jpg" alt="Description" />
 ```
 
-#### 5. **Update Video**
+#### 6. **Update Video**
 
 Replace the YouTube video embed with your own:
 
@@ -96,7 +152,7 @@ Replace the YouTube video embed with your own:
 <iframe src="https://www.youtube.com/embed/YOUR-VIDEO-ID" ...></iframe>
 ```
 
-#### 6. **Update Wedding Details**
+#### 7. **Update Wedding Details**
 
 In `index.html`, update the ceremony and reception information:
 
@@ -105,7 +161,7 @@ In `index.html`, update the ceremony and reception information:
 - Times
 - Google Maps links
 
-#### 7. **Customize Colors**
+#### 8. **Customize Colors**
 
 In `styles.css`, update the CSS variables at the top:
 
@@ -117,7 +173,7 @@ In `styles.css`, update the CSS variables at the top:
 }
 ```
 
-#### 8. **Update Social Media Links**
+#### 9. **Update Social Media Links**
 
 In the footer section, add your social media profile links:
 
@@ -130,13 +186,17 @@ In the footer section, add your social media profile links:
 ## 📋 Sections Included
 
 1. **Navigation Bar** - Sticky navigation with smooth scrolling
-2. **Hero Section** - Full-screen hero with names, date, and countdown
-3. **Our Story** - Three-part love story with images
-4. **Video Section** - Embedded video showcase
-5. **Gallery** - Photo gallery with lightbox
-6. **Wedding Details** - Ceremony and reception information
-7. **RSVP Form** - Guest response form
-8. **Footer** - Social links and copyright
+2. **Hero Section** - Full-screen hero with names (Benjamin & Thelma), wedding date (December 6, 2025), and live countdown timer
+3. **Our Love Story & Journey** - Combined section featuring:
+   - How We Met story with image
+   - Video showcase of your journey together
+4. **Gallery** - Photo gallery with 6 images and interactive lightbox
+5. **Wedding Details** - Ceremony and reception information with:
+   - Ceremony time and location
+   - Reception time and location
+   - Dress code, accommodations, and registry info
+6. **RSVP Form** - Interactive guest response form
+7. **Footer** - Social links and copyright
 
 ## 🛠️ Technologies Used
 
@@ -171,12 +231,7 @@ Collects guest information including:
 - Number of guests
 - Dietary restrictions
 
-_Note: The form currently shows a success message. To actually collect responses, you'll need to integrate with a backend service or form handler like:_
-
-- Formspree
-- Google Forms
-- EmailJS
-- Custom backend API
+**EmailJS Integration**: The form is pre-configured to use EmailJS for sending RSVP responses directly to your email. See setup instructions below.
 
 ### Smooth Scrolling
 
@@ -216,17 +271,20 @@ Double-click on the couple's names in the hero section for a fun confetti animat
    - Drag and drop deployment
    - Automatic SSL certificate
    - Custom domain support
+   - Easy continuous deployment
 
 3. **Vercel**
 
    - Fast deployment
    - Great performance
    - Free SSL
+   - Excellent for modern websites
 
 4. **Firebase Hosting**
    - Google's hosting platform
    - Fast and secure
    - Easy deployment
+   - Good integration with other Google services
 
 ### Deployment Steps (GitHub Pages):
 
@@ -268,8 +326,11 @@ Double-click on the couple's names in the hero section for a fun confetti animat
 
 ### Form not submitting?
 
-- The form currently only shows a success message
-- Integrate with a form backend to actually receive submissions
+- Check that you've set up EmailJS correctly
+- Verify your Public Key, Service ID, and Template ID are correct
+- Check browser console for error messages
+- Make sure you've connected your email service in EmailJS dashboard
+- Check your spam folder for test RSVPs
 
 ## 📝 License
 
@@ -286,24 +347,27 @@ If you encounter any issues or have questions:
 
 ## 🎊 Final Checklist Before Launch
 
-- [ ] Update couple names everywhere
-- [ ] Set correct wedding date in HTML and JS
-- [ ] Replace all placeholder images
-- [ ] Update ceremony and reception details
-- [ ] Add correct Google Maps links
-- [ ] Update video embed
-- [ ] Test on mobile devices
-- [ ] Test all navigation links
-- [ ] Test RSVP form
-- [ ] Update social media links
-- [ ] Check all text for typos
-- [ ] Test countdown timer
-- [ ] Test image gallery lightbox
-- [ ] Choose hosting platform
-- [ ] Register domain (optional)
-- [ ] Deploy website
-- [ ] Test live website
-- [ ] Share with guests!
+- [x] Update couple names to Benjamin & Thelma
+- [x] Set correct wedding date (December 6, 2025) in HTML and JS
+- [ ] Set up EmailJS account and configure RSVP form
+- [ ] Test RSVP form submission
+- [ ] Replace all placeholder images with your photos
+- [ ] Update ceremony and reception details with your venue information
+- [ ] Add correct Google Maps links for your venues
+- [ ] Update video embed with your actual video
+- [ ] Test on mobile devices and tablets
+- [ ] Test all navigation smooth scrolling
+- [ ] Test RSVP form functionality
+- [ ] Update social media links with your profiles
+- [ ] Check all text for typos and personalization
+- [ ] Verify countdown timer is accurate
+- [ ] Test image gallery lightbox on all images
+- [ ] Customize color scheme if desired
+- [ ] Choose hosting platform (GitHub Pages, Netlify, Vercel)
+- [ ] Register custom domain (optional but recommended)
+- [ ] Deploy website to hosting
+- [ ] Test live website on multiple browsers
+- [ ] Share with guests and celebrate! 🎉
 
 ---
 

@@ -5,6 +5,12 @@
 document.addEventListener('DOMContentLoaded', function() {
     
     // ==========================================
+    // Initialize EmailJS
+    // ==========================================
+    // Replace with your EmailJS public key
+    emailjs.init("n_7KGKBrq5N8lJ5ut");
+    
+    // ==========================================
     // Initialize AOS (Animate On Scroll)
     // ==========================================
     AOS.init({
@@ -179,41 +185,62 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // ==========================================
-    // RSVP Form Submission
+    // RSVP Form Submission with EmailJS
     // ==========================================
     const rsvpForm = document.getElementById('rsvpForm');
     const formSuccess = document.getElementById('formSuccess');
+    const submitBtn = document.getElementById('submitBtn');
     
     rsvpForm.addEventListener('submit', function(e) {
         e.preventDefault();
         
-        // Get form values
-        const formData = new FormData(rsvpForm);
+        // Disable submit button and show loading state
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
         
-        // Show success message
-        rsvpForm.style.display = 'none';
-        formSuccess.style.display = 'block';
+        // Get form data
+        const templateParams = {
+            first_name: rsvpForm.first_name.value,
+            last_name: rsvpForm.last_name.value,
+            email: rsvpForm.email.value,
+            attendance: rsvpForm.attendance.value,
+            guest_count: rsvpForm.guest_count.value,
+            special_requests: rsvpForm.special_requests.value || 'None',
+            to_name: 'Benjamin & Thelma' // Your names
+        };
         
-        // Scroll to success message
-        formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        
-        // In a real application, you would send the form data to a server
-        // Example:
-        // fetch('/api/rsvp', {
-        //     method: 'POST',
-        //     body: formData
-        // })
-        // .then(response => response.json())
-        // .then(data => {
-        //     console.log('Success:', data);
-        // });
-        
-        // Reset form after 5 seconds
-        setTimeout(function() {
-            rsvpForm.reset();
-            rsvpForm.style.display = 'block';
-            formSuccess.style.display = 'none';
-        }, 5000);
+        // Send email using EmailJS
+        // Replace 'YOUR_SERVICE_ID' and 'YOUR_TEMPLATE_ID' with your actual IDs
+        emailjs.send('service_qjc9gxl', 'template_7zd8u6i', templateParams)
+            .then(function(response) {
+                console.log('SUCCESS!', response.status, response.text);
+                
+                // Show success message
+                rsvpForm.style.display = 'none';
+                formSuccess.style.display = 'block';
+                
+                // Scroll to success message
+                formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                // Reset form and button after 5 seconds
+                setTimeout(function() {
+                    rsvpForm.reset();
+                    rsvpForm.style.display = 'block';
+                    formSuccess.style.display = 'none';
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send RSVP';
+                }, 5000);
+                
+            }, function(error) {
+                console.log('FAILED...', error);
+                
+                // Show error message
+                alert('Oops! Something went wrong. Please try again or contact us directly.');
+                
+                // Re-enable button
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send RSVP';
+            });
     });
 
     // ==========================================
